@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Flowing white light sheen across GalleryX title */
+@keyframes light-sweep-text {
+  0% {
+    background-position: 180% 50%;
+  }
+  100% {
+    background-position: -80% 50%;
+  }
+}
+
+.galleryx-light-sheen {
+  background-image: linear-gradient(
+    108deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.92) 38%,
+    rgba(255, 255, 255, 1) 50%,
+    rgba(255, 255, 255, 0.92) 62%,
+    rgba(255, 255, 255, 0.88) 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: light-sweep-text 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.55s 1 forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galleryx-light-sheen {
+    animation: none;
+    background-image: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Continuous white light beam travelling directly along the microphone SVG outline */
+@keyframes mic-trace-capsule {
+  0% {
+    stroke-dashoffset: 26;
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  47% {
+    opacity: 1;
+  }
+  54% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes mic-trace-base {
+  0%,
+  42% {
+    stroke-dashoffset: 30;
+    opacity: 0;
+  }
+  48% {
+    opacity: 1;
+  }
+  76% {
+    opacity: 1;
+  }
+  82% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes mic-trace-stem {
+  0%,
+  72% {
+    stroke-dashoffset: 45;
+    opacity: 0;
+  }
+  77% {
+    opacity: 1;
+  }
+  91% {
+    opacity: 1;
+  }
+  97% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+.mic-beam-capsule {
+  animation: mic-trace-capsule 2.6s linear infinite;
+}
+
+.mic-beam-base {
+  animation: mic-trace-base 2.6s linear infinite;
+}
+
+.mic-beam-stem {
+  animation: mic-trace-stem 2.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mic-beam-capsule,
+  .mic-beam-base,
+  .mic-beam-stem {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Unlocked Vault search icon: 6,200ms horizontal 3D flip (2600ms hold, 500ms flip, 2600ms hold, 500ms flip) */
+@keyframes vault-search-icon-flip {
+  0% {
+    transform: rotateY(0deg);
+    animation-timing-function: linear;
+  }
+  41.935% {
+    transform: rotateY(0deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  50% {
+    transform: rotateY(180deg);
+    animation-timing-function: linear;
+  }
+  91.935% {
+    transform: rotateY(180deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+.vault-search-icon-flip {
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: vault-search-icon-flip 6200ms infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vault-search-icon-flip {
+    animation: none;
+    transform: rotateY(0deg);
+  }
+}

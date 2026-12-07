@@ -1,0 +1,6 @@
+{
+  "name": "GalleryX",
+  "description": "GalleryX minimalist monochrome mobile UI prototype with Apple-inspired splash animation and login screen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
